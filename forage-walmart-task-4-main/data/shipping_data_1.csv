@@ -1,0 +1,36 @@
+import sqlite3
+import pandas as pd
+
+# Database file
+DATABASE = "shipment_database.db"
+
+# CSV files
+CSV0 = "data/shipping_data_0.csv"
+CSV1 = "data/shipping_data_1.csv"
+CSV2 = "data/shipping_data_2.csv"
+
+# Connect to SQLite database
+conn = sqlite3.connect(DATABASE)
+cursor = conn.cursor()
+
+print("Database connected successfully!")
+
+# Read CSV files
+df0 = pd.read_csv(CSV0)
+df1 = pd.read_csv(CSV1)
+df2 = pd.read_csv(CSV2)
+
+print("CSV files loaded successfully!")
+
+# Display first 5 rows of each CSV
+print("\n----- Spreadsheet 0 -----")
+print(df0.head())
+
+print("\n----- Spreadsheet 1 -----")
+print(df1.head())
+
+print("\n----- Spreadsheet 2 -----")
+print(df2.head())
+
+# Close database connection
+conn.close()
